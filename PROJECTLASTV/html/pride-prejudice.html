@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Digital Library</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f0f0f0;
+}
+
+.book-container {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    width: 700px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.book-image {
+    position: relative;
+    flex: 1;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-image img {
+    width: 80%;
+    border-radius: 8px;
+}
+
+.back-button,
+.wishlist-button {
+    position: absolute;
+    background: white;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.back-button {
+    top: 10px;
+    left: 10px;
+}
+
+.wishlist-button {
+    top: 10px;
+    right: 10px;
+}
+
+.book-details {
+    flex: 1;
+    padding: 20px;
+}
+
+.book-title {
+    font-size: 1.8em;
+    color: #333;
+}
+
+.book-author {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.book-price {
+    font-size: 1.2em;
+    color: #000;
+    margin: 10px 0;
+}
+
+.star-rating {
+    font-size: 1.2em;
+    color: gold;
+    margin: 10px 0;
+}
+
+.add-to-bag {
+    display: inline-block;
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+}
+
+.book-description h3 {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.book-description p {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 10px;
+}
+
+    </style>
+</head>
+<body style="background-color: white">
+    <div id="sidebar-container">
+        <div class="sidebar" id="sidebar">
+            <div class="top">
+                <div class="logo">
+                    <i class="bx bxl-codepen"></i>
+                    <span>Books</span>
+                </div>
+                <i class="bx bx-menu" id="btn"></i>        
+            </div>
+            
+            <ul>
+                <li>
+                    <a href="project.html">
+                        <i class="bx bx-home"></i>
+                        <span class="nav-item">Home</span>
+                    </a>
+                    <span class="tooltip">Home</span>
+                </li>
+                <li>
+                    <a href="myBooks.html">
+                        <i class="bx bx-food-menu"></i>
+                        <span class="nav-item">My Books</span>
+                    </a>
+                    <span class="tooltip">My Books</span>
+                </li>
+                <!-- <li>
+                    <a href="categories.html">
+                        <i class="bx bx-list-check"></i>
+                        <span class="nav-item">Categories</span>
+                    </a>
+                    <span class="tooltip">Categories</span>
+                </li> -->
+                <li>
+                    <a href="about.html">
+                        <i class="bx bxs-grid-alt"></i>
+                        <span class="nav-item">About</span>
+                    </a>
+                    <span class="tooltip">About</span>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bx bx-user"></i>
+                        <span class="nav-item">Profile</span>
+                    </a>
+                    <span class="tooltip">Profile</span>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class='bx bx-log-in'></i>
+                        <span class="nav-item">Login</span>
+                    </a>
+                    <span class="tooltip">Login</span>
+                </li>
+                <li>
+                    <a href="logout.html">
+                        <i class="bx bx-log-out"></i>
+                        <span class="nav-item">Logout</span>
+                    </a>
+                    <span class="tooltip">Logout</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+<div class="wrapper">
+    <div class="book-container">
+        <!-- Book Image -->
+        <div class="book-image">
+            <img src="pride-pre.jpg" alt="Book Cover">
+            <button class="wishlist-button" id="download-button"><img src="save.png" alt="Save"></button>
+        </div>
+
+        <!-- Book Details -->
+        <div class="book-details">
+            <h2 class="book-title">Pride and Prejudice</h2>
+            <p class="book-author">by Jane Austen</p>
+
+            <!-- Star Rating -->
+            <div class="star-rating">
+                ⭐⭐⭐⭐☆
+            </div>
+
+            <!-- Add to Bag Button -->
+            <a href="pride-prejuice.pdf" target="_blank">
+            <button class="add-to-bag">Open The Book</button>
+           </a>
+            <!-- Book Description -->
+            <div class="book-description">
+                <h3>Description</h3>
+                <p>
+                 A classic romance novel that centers on Elizabeth Bennet, 
+                 a sharp and independent young woman, and her evolving relationship with the wealthy but reserved 
+                 Mr. Darcy. Set in 19th-century England, the story explores themes of social class, marriage, and 
+                 personal growth as Elizabeth and Darcy navigate misunderstandings and social expectations to find 
+                 mutual respect and love. The novel’s wit and keen social critique make it a beloved exploration of 
+                 love and society.</p>
+            </div>
+
+        </div><!--End of book details-->
+        
+    </div> <!-- End of bookcontainer -->
+</div><!--End of wrapper-->
+    
+     <script>
+        const btn = document.getElementById('btn');
+        const sidebar = document.getElementById('sidebar');
+
+        btn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+         
+         document.querySelector('.wishlist-button').addEventListener('click', function() {
+            const link = document.createElement('a');
+            link.href = 'pride-prejuice.pdf';
+            link.download = 'pride-prejuice.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            alert('The book has been downloaded successfully!');
+        });
+         
+    </script>
+</body>
+</html>

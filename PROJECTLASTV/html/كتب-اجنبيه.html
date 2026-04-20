@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Digital Library</title>
+    <style>
+        /* Styles for the suggestion box */
+        .suggestion-box {
+            display: none;
+            border: 1px solid #ccc;
+            background: white;
+            position: absolute;
+            z-index: 1000;
+            width: calc(100% - 20px);
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .suggestion-item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+    
+</head>
+<body style="background-color: white">
+    <div id="sidebar-container">
+        <div class="sidebar" id="sidebar">
+            <div class="top">
+                <div class="logo">
+                    <i class="bx bxl-codepen"></i>
+                    <span>Books</span>
+                </div>
+                <i class="bx bx-menu" id="btn"></i>        
+            </div>
+            
+            <ul>
+                <li>
+                    <a href="project.html">
+                        <i class="bx bx-home"></i>
+                        <span class="nav-item">Home</span>
+                    </a>
+                    <span class="tooltip">Home</span>
+                </li>
+                <li>
+                    <a href="myBooks.html">
+                        <i class="bx bx-food-menu"></i>
+                        <span class="nav-item">My Books</span>
+                    </a>
+                    <span class="tooltip">My Books</span>
+                </li>
+                <!-- <li>
+                    <a href="categories.html">
+                        <i class="bx bx-list-check"></i>
+                        <span class="nav-item">Categories</span>
+                    </a>
+                    <span class="tooltip">Categories</span>
+                </li> -->
+                <li>
+                    <a href="about.html">
+                        <i class="bx bxs-grid-alt"></i>
+                        <span class="nav-item">About</span>
+                    </a>
+                    <span class="tooltip">About</span>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bx bx-user"></i>
+                        <span class="nav-item">Profile</span>
+                    </a>
+                    <span class="tooltip">Profile</span>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class='bx bx-log-in'></i>
+                        <span class="nav-item">Login</span>
+                    </a>
+                    <span class="tooltip">Login</span>
+                </li>
+                <li>
+                    <a href="logout.html">
+                        <i class="bx bx-log-out"></i>
+                        <span class="nav-item">Logout</span>
+                    </a>
+                    <span class="tooltip">Logout</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+   <!-- Pass -->
+<div class="wrapper">
+    <div id="search-box">
+        <form action="">
+            <div class="search-container">
+                <a><img src="flter.png" alt="filter" class="save-icon" id="filter"></a>
+                <input class="search-input" type="text" placeholder="Looking for a book? " id="search-input">
+                    <button class="search-btn">Search</button>
+                </div>
+                <div class="suggestion-box" id="suggestion-box">
+                    <div class="suggestion-item" data-link="كتب-دينيه.html">Religious books</div>
+                    <div class="suggestion-item" data-link="كتب-عربيه.html">Arabic books</div>
+                    <div class="suggestion-item" data-link="كتب-اجنبيه.html">Foreign books</div>
+                    <div class="suggestion-item" data-link="الأدب-الشعر.html">Literature and poetry books</div>
+                </div>
+            </form>
+    </div> <!-- End of Search Box -->
+   <div class="book-grid">
+    <div class="book-card">
+        <a href="the-alchemist.html">
+        <img src="the-alchemist.jpg" alt="Book 1 Cover" />
+        </a>
+        <h3>The Alchemist</h3> <!--Book name-->
+        <p>Paulo</p> <!-- Author -->
+    </div>
+    <div class="book-card">
+        <a href="neuromancer.html">
+        <img src="neuromancer.jpg" alt="Book 2 Cover" />
+        </a>
+        <h3>Neuromancer</h3>
+        <p>William Gibson</p>
+    </div>
+    <div class="book-card">
+        <a href="midnightLibrary.html">
+        <img src="the midnight library.png" alt="Book 3 Cover" />
+        </a>
+        <h3>The Midnight Library</h3>
+        <p>Matt Haig</p>
+    </div>
+    
+</div><!--End of book Grid-->
+</div><!--End of wrapper-->
+    </div>
+    
+    <script>
+        const btn = document.getElementById('btn');
+        const sidebar = document.getElementById('sidebar');
+
+        btn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+        const searchInput = document.getElementById('search-input');
+        const suggestionBox = document.getElementById('suggestion-box');
+
+        // Show suggestions when the input is clicked
+        searchInput.addEventListener('focus', () => {
+            suggestionBox.style.display = 'block';
+        });
+
+        // Handle click on suggestion items
+        suggestionBox.addEventListener('click', (event) => {
+            if (event.target.classList.contains('suggestion-item')) {
+                const link = event.target.getAttribute('data-link');
+                window.location.href = link; // Redirect to the selected book page
+            }
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!searchInput.contains(event.target) && !suggestionBox.contains(event.target)) {
+                suggestionBox.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

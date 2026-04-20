@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .book-list {
+            display: none; /* إخفاء القائمة افتراضيًا */
+            margin-top: 10px;
+        }
+        
+        .book-list.visible {
+            display: block; /* إظهار القائمة عند النقر */
+        }
+    </style>
+</head>
+<body style="background-color: white">
+    <div id="sidebar-container">
+        <div class="sidebar" id="sidebar">
+            <div class="top">
+                <div class="logo">
+                    <i class="bx bxl-codepen"></i>
+                    <span>Books</span>
+                </div>
+                <i class="bx bx-menu" id="btn"></i>        
+            </div>
+            
+            <ul>
+                <li>
+                    <a href="project.html">
+                        <i class="bx bx-home"></i>
+                        <span class="nav-item">Home</span>
+                    </a>
+                    <span class="tooltip">Home</span>
+                </li>
+                <li>
+                    <a href="myBooks.html">
+                        <i class="bx bx-food-menu"></i>
+                        <span class="nav-item">My Books</span>
+                    </a>
+                    <span class="tooltip">My Books</span>
+                </li>
+                <!-- <li>
+                    <a href="categories.html">
+                        <i class="bx bx-list-check"></i>
+                        <span class="nav-item">Categories</span>
+                    </a>
+                    <span class="tooltip">Categories</span>
+                </li> -->
+                <li>
+                    <a href="about.html">
+                        <i class="bx bxs-grid-alt"></i>
+                        <span class="nav-item">About</span>
+                    </a>
+                    <span class="tooltip">About</span>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bx bx-user"></i>
+                        <span class="nav-item">Profile</span>
+                    </a>
+                    <span class="tooltip">Profile</span>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class='bx bx-log-in'></i>
+                        <span class="nav-item">Login</span>
+                    </a>
+                    <span class="tooltip">Login</span>
+                </li>
+                <li>
+                    <a href="logout.html">
+                        <i class="bx bx-log-out"></i>
+                        <span class="nav-item">Logout</span>
+                    </a>
+                    <span class="tooltip">Logout</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="categories-container">
+        <h1>Categories</h1>
+        <ul>
+            <li>
+                <a href="#" class="category" data-category="scientific">scientific</a>
+                <ul class="book-list" id="scientific-books">
+                    <li>Book 1: </li>
+                    <li>Book 2: </li>
+                    <li>Book 3: </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="category" data-category="Literature-and-poetry">Literature and poetry</a>
+                <ul class="book-list" id="Literature-and-poetry-books">
+                    <li>Book 1: </li>
+                    <li>Book 2: </li>
+                    <li>Book 3: </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="category" data-category="Novels">Novels</a>
+                <ul class="book-list" id="Novels-books">
+                    <li>Book 1: </li>
+                    <li>Book 2: </li>
+                    <li>Book 3: </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // إضافة وظيفة للنقر على الفئة لإظهار/إخفاء الكتب
+        const categories = document.querySelectorAll('.category');
+    
+        categories.forEach(category => {
+            category.addEventListener('click', function (event) {
+                event.preventDefault(); // منع إعادة تحميل الصفحة
+                const bookList = document.getElementById(`${this.dataset.category}-books`); // استخدام القالب الحرفي الصحيح
+                bookList.classList.toggle('visible'); // إظهار/إخفاء القائمة
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <title>Digital Library Profile</title>
+  <style>
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+  </style>
+</head>
+<body style="background-color: white">
+    <div id="sidebar-container">
+        <div class="sidebar" id="sidebar">
+            <div class="top">
+                <div class="logo">
+                    <i class="bx bxl-codepen"></i>
+                    <span>Books</span>
+                </div>
+                <i class="bx bx-menu" id="btn"></i>        
+            </div>
+            
+            <ul>
+                <li>
+                    <a href="project.html">
+                        <i class="bx bx-home"></i>
+                        <span class="nav-item">Home</span>
+                    </a>
+                    <span class="tooltip">Home</span>
+                </li>
+                <li>
+                    <a href="myBooks.html">
+                        <i class="bx bx-food-menu"></i>
+                        <span class="nav-item">My Books</span>
+                    </a>
+                    <span class="tooltip">My Books</span>
+                </li>
+                <!-- <li>
+                    <a href="categories.html">
+                        <i class="bx bx-list-check"></i>
+                        <span class="nav-item">Categories</span>
+                    </a>
+                    <span class="tooltip">Categories</span>
+                </li> -->
+                <li>
+                    <a href="about.html">
+                        <i class="bx bxs-grid-alt"></i>
+                        <span class="nav-item">About</span>
+                    </a>
+                    <span class="tooltip">About</span>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bx bx-user"></i>
+                        <span class="nav-item">Profile</span>
+                    </a>
+                    <span class="tooltip">Profile</span>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class='bx bx-log-in'></i>
+                        <span class="nav-item">Login</span>
+                    </a>
+                    <span class="tooltip">Login</span>
+                </li>
+                <li>
+                    <a href="logout.html">
+                        <i class="bx bx-log-out"></i>
+                        <span class="nav-item">Logout</span>
+                    </a>
+                    <span class="tooltip">Logout</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+<div class="wrapper">
+  <div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <img src="woman.jpg" alt="User Profile Picture" class="profile-image">
+      <h2 class="username">Emilia Spencer</h2>
+      <p class="membership">Member since: March 2023</p>
+      <p class="subscription-level">Premium Reader</p>
+    </div>
+
+    <!-- Profile Statistics -->
+    <div class="profile-stats">
+      <div class="stat">
+        <p class="stat-number">5</p>
+        <p class="stat-text">Books Saved</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">15,000</p>
+        <p class="stat-text">Pages Read</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">120</p>
+        <p class="stat-text">Reading Hours</p>
+      </div>
+    </div>
+
+    <!-- Favorite Genres Section -->
+    <div class="favorite-genres">
+      <h3>Favorite Genres</h3>
+      <ul class="genre-list">
+        <li>Fantasy</li>
+        <li>Historical Fiction</li>
+        <li>Science Fiction</li>
+      </ul>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div class="recommendations">
+      <h3>Recommended for You</h3>
+      <ul class="book-recommendations">
+        <li><a href="#">The Night Circus</a></li>
+        <li><a href="#">Dune</a></li>
+        <li><a href="#">The Name of the Wind</a></li>
+      </ul>
+    </div>
+  </div>
+</div> <!--Wrapper Ends-->
+  
+   <script>
+        const btn = document.getElementById('btn');
+        const sidebar = document.getElementById('sidebar');
+
+        btn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
